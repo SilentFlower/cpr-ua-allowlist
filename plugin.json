@@ -1,0 +1,45 @@
+{
+  "manifestVersion": 2,
+  "publisher": "silentflower",
+  "name": "ua-allowlist",
+  "displayName": "UA 白名单",
+  "version": "0.1.0",
+  "description": "按入站 User-Agent 前缀和通配符筛选模型请求，首次安装后在插件页面设置规则并开启拦截",
+  "license": "Apache-2.0",
+  "engines": { "codex-proxy-rs": ">=3.63.0, <4.0.0" },
+  "main": "bin/cpr-ua-allowlist",
+  "runtime": "trustedProcess",
+  "resources": {
+    "LICENSE": "text/plain",
+    "NOTICE": "text/plain",
+    "THIRD_PARTY_LICENSES.txt": "text/plain",
+    "web/index.html": "text/html",
+    "web/app.js": "application/javascript",
+    "web/app.css": "text/css"
+  },
+  "contributes": {
+    "middleware": {
+      "version": 6,
+      "stages": ["request"],
+      "omitBodyAt": ["request"],
+      "inputFormats": ["openai", "chat_completions", "anthropic", "genai"],
+      "outputFormats": ["openai", "chat_completions", "anthropic", "genai"]
+    },
+    "management": { "version": 2 }
+  },
+  "configurationSchema": {
+    "type": "object",
+    "properties": {
+      "enforce": { "type": "boolean", "title": "开启白名单拦截", "default": false },
+      "patterns": {
+        "type": "array",
+        "title": "允许的 UA 前缀",
+        "description": "每项一个前缀，支持 * 通配符，忽略大小写",
+        "items": { "type": "string" },
+        "default": []
+      }
+    },
+    "required": ["enforce", "patterns"],
+    "additionalProperties": false
+  }
+}
