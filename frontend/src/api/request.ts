@@ -39,7 +39,7 @@ export function isObject(value: unknown): value is Record<string, unknown> {
 export async function request(path: string, body?: unknown): Promise<Record<string, unknown>> {
   const bridge = window.codexProxyPlugin
   if (bridge?.version !== 2)
-    throw new Error('请从插件管理打开 UA 白名单')
+    throw new Error('请从插件管理打开 UA 黑白名单')
 
   const response = await bridge.request(body === undefined
     ? { method: 'GET', path }

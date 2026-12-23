@@ -2,9 +2,9 @@
   "manifestVersion": 2,
   "publisher": "silentflower",
   "name": "ua-allowlist",
-  "displayName": "UA 白名单",
-  "version": "0.1.0",
-  "description": "按入站 User-Agent 前缀和通配符筛选模型请求，首次安装后在插件页面设置规则并开启拦截",
+  "displayName": "UA 黑白名单",
+  "version": "0.2.0",
+  "description": "按入站 User-Agent 筛选模型请求，白名单和黑名单可独立开启，同时开启时黑名单优先",
   "license": "Apache-2.0",
   "engines": { "codex-proxy-rs": ">=3.63.0, <4.0.0" },
   "main": "bin/cpr-ua-allowlist",
@@ -37,9 +37,17 @@
         "description": "每项一个前缀，支持 * 通配符，忽略大小写",
         "items": { "type": "string" },
         "default": []
+      },
+      "blockEnabled": { "type": "boolean", "title": "开启黑名单拦截", "default": false },
+      "blockPatterns": {
+        "type": "array",
+        "title": "拦截的 UA 前缀",
+        "description": "每项一个前缀，支持 * 通配符，命中黑名单时优先拦截",
+        "items": { "type": "string" },
+        "default": []
       }
     },
-    "required": ["enforce", "patterns"],
+    "required": ["enforce", "patterns", "blockEnabled", "blockPatterns"],
     "additionalProperties": false
   }
 }

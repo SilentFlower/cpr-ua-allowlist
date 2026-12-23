@@ -48,8 +48,8 @@ pub(crate) fn registration() -> ManagementRegistration {
             .collect(),
         pages: vec![ManagementPage {
             id: "allowlist".into(),
-            title: "UA 白名单".into(),
-            description: Some("按 User-Agent 前缀筛选入站模型请求".into()),
+            title: "UA 黑白名单".into(),
+            description: Some("按 User-Agent 筛选入站模型请求，同时开启时黑名单优先".into()),
             entry: "web/index.html".into(),
             icon: None,
         }],
@@ -87,7 +87,7 @@ struct Save {
 #[derive(Deserialize)]
 #[serde(rename_all = "camelCase", deny_unknown_fields)]
 struct Preview {
-    patterns: Vec<String>,
+    configuration: Config,
     user_agent: String,
 }
 
@@ -137,18 +137,15 @@ impl Settings {
             }
             ("POST", "preview") => {
                 let input: Preview = from_slice(&call.payload).map_err(|_| invalid())?;
-                let rules = validate(&Config {
-                    enforce: true,
-                    patterns: input.patterns,
-                })?;
-                Ok(json!({"matched": rules.matched(&input.user_agent)}))
+                let rules = validate(&input.configuration)?;
+                Ok(json!(rules.preview(&input.user_agent)))
             }
             ("POST", "settings") => {
                 let Save {
                     expected_revision,
-                    mut configuration,
+                    configuration,
                 } = from_slice(&call.payload).map_err(|_| invalid())?;
-                configuration.patterns = validate(&configuration)?.into_patterns();
+                let configuration = validate(&configuration)?.into_config();
                 let instance = self.current(&call.host).await?;
                 if instance.revision != expected_revision {
                     return Err(conflict());

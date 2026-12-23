@@ -1,4 +1,4 @@
-//! 在模型请求进入选路前按入站 UA 执行白名单，并注册管理页
+//! 在模型请求进入选路前按入站 UA 执行黑白名单，并注册管理页
 
 mod management;
 mod native;
@@ -51,13 +51,13 @@ async fn main() -> Result<(), Box<dyn Error>> {
     let plugin = PluginBuilder::from_manifest(manifest)?
         .middleware(move |call: RequestCall| {
             // 仅检查最初的 HTTP 快照，WebSocket 各轮共用升级握手的 UA
-            let allowed = !config.enforce
-                || call.request.head.transport == MiddlewareTransport::Internal
-                || call
-                    .context
-                    .request
-                    .as_deref()
-                    .is_some_and(|request| rules.allows(&request.headers));
+            let headers = call
+                .context
+                .request
+                .as_deref()
+                .map_or(&[][..], |request| request.headers.as_slice());
+            let allowed = call.request.head.transport == MiddlewareTransport::Internal
+                || rules.allows(headers);
             async move {
                 if !allowed {
                     return Err(PluginFault::new(
