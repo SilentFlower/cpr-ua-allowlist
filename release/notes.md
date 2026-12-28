@@ -1,6 +1,7 @@
-# v0.2.1
+# v0.2.2
 
-- 适配 CPR 3.70.0 的 RPC v9 和 middleware v7
+- 更新 DOMPurify、Vite、pnpm 和前端检查工具的依赖，修复安全审计发现的问题
+- 适用于 CPR 3.70.0 的 RPC v9 和 middleware v7
 - 切换后检查黑白名单规则、开关和绑定范围。已有 WebSocket 连接需重新连接
 
 ## 升级须知

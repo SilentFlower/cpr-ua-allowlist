@@ -19,7 +19,7 @@
 
 适用于 CPR 3.70.0 至 4.0.0 之前的版本。安装包面向 Linux x86_64，要求 glibc 2.34 或更高
 
-**宿主升级**　CPR 3.69.0 请使用 [v0.2.0](https://github.com/SilentFlower/cpr-ua-allowlist/releases/tag/v0.2.0)。升级至 CPR 3.70.0 后，在原实例切换至 v0.2.1，确认插件运行正常再恢复流量。切换后检查黑白名单规则、开关和绑定范围。已有 WebSocket 连接需重新连接
+**宿主升级**　CPR 3.69.0 请使用 [v0.2.0](https://github.com/SilentFlower/cpr-ua-allowlist/releases/tag/v0.2.0)。升级至 CPR 3.70.0 后，在原实例切换至 v0.2.2，确认插件运行正常再恢复流量。切换后检查黑白名单规则、开关和绑定范围。已有 WebSocket 连接需重新连接
 
 1. 在「插件管理」上传 `.tar.gz`，核对来源、版本和 SHA-256 后确认完整信任。插件与宿主以同一系统身份运行。已发布的安装包也可从 [GitHub Releases](https://github.com/SilentFlower/cpr-ua-allowlist/releases) 获取
 2. 已安装旧包时，在原实例上切换版本。插件 ID 沿用 `silentflower.ua-allowlist`。从 0.1.0 首次升级会保留原白名单、开关和绑定。新黑名单默认为空且关闭
@@ -46,7 +46,7 @@ WebSocket 读取握手头。管理页面、健康检查、宿主内部探测与�
 
 模型处理复用握手时编译的规则，按请求读取入站头。请求正文保留在宿主，响应以 SDK 原始句柄透传。白名单使用 `enforce` 和 `patterns`，黑名单使用 `blockEnabled` 和 `blockPatterns`。两份名单一起保存，沿用宿主的版本校验与绑定范围
 
-使用 Rust 1.99.1、Node.js 24、pnpm 12.6.0 和目标宿主的 cpr-plugin 命令。将 CLI 放入 PATH 或用环境变量 CPR_PLUGIN_CLI 指定路径
+使用 Rust 1.99.1、Node.js 26.13.0、pnpm 12.30.1 和目标宿主的 cpr-plugin 命令。将 CLI 放入 PATH 或用环境变量 CPR_PLUGIN_CLI 指定路径
 
 ```bash
 cargo fmt --all --check

@@ -3,7 +3,7 @@
   "publisher": "silentflower",
   "name": "ua-allowlist",
   "displayName": "UA 黑白名单",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "按入站 User-Agent 筛选模型请求，白名单和黑名单可独立开启，同时开启时黑名单优先",
   "license": "Apache-2.0",
   "engines": { "codex-proxy-rs": ">=3.70.0, <4.0.0" },
