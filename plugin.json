@@ -3,10 +3,10 @@
   "publisher": "silentflower",
   "name": "ua-allowlist",
   "displayName": "UA 黑白名单",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "按入站 User-Agent 筛选模型请求，白名单和黑名单可独立开启，同时开启时黑名单优先",
   "license": "Apache-2.0",
-  "engines": { "codex-proxy-rs": ">=3.63.0, <4.0.0" },
+  "engines": { "codex-proxy-rs": ">=3.70.0, <4.0.0" },
   "main": "bin/cpr-ua-allowlist",
   "runtime": "trustedProcess",
   "resources": {
@@ -19,7 +19,7 @@
   },
   "contributes": {
     "middleware": {
-      "version": 6,
+      "version": 7,
       "stages": ["request"],
       "omitBodyAt": ["request"],
       "inputFormats": ["openai", "chat_completions", "anthropic", "genai"],
